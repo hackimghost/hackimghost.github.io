@@ -1274,7 +1274,7 @@
                     <div class="pricing-value">R$ Sob Consulta</div>
                     <div class="pricing-promo">🔥 Exclusividade para usuarios da comunidade PHT Zero-Day</div>
                     <div class="pricing-value-note">Primeira cobrança promocional.</div>
-                    <button type="button" data-aegis-sku="SKU_02" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
+                    <button type="button" data-aegis-sku="SKU_02" onclick="iniciarFluxoAegis('SKU_02', event)" class="btn-purchase featured-btn">[ ADQUIRIR APT CHAT ]</button>
                 </div>
 
                 <div class="pricing-card">
@@ -1589,47 +1589,50 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
             "SKU_02": {
                 nome: "APT Chat",
                 product_code: "APT_CHAT",
-                preco: "R$ 79,90",
+                preco: "R$ 79,90 (Comunidade) | R$ 189,90 (Externo)",
                 metodos: ["PIX", "BTC", "LTC", "XMR"],
                 subplanos: [
                     {
-                        id: "APT_CLOUD_LAUNCH_14D",
-                        offer_code: "APT_CLOUD_LAUNCH_14D",
-                        plan_name: "CLOUD_API",
-                        label: "APT Chat Cloud API — Promoção Lançamento 14 dias (R$ 79,90)",
+                        id: "APT_CLOUD_PROMO",
+                        offer_code: "APT_CLOUD_PROMO",
+                        plan_name: "PROMO_30D",
+                        label: "APT Chat Cloud API — Exclusivo Comunidade PHT Zero-Day (R$ 79,90/mês)",
+                        community_agc_required: true,
                         nda_required: false,
                         require_doc: false,
                         machine_required: false,
                         quote_required: false,
                         scope_required: false,
                         delivery_modality: "API_CLOUD",
-                        preco: "R$ 79,90 (14 dias — Promoção de Lançamento)"
+                        preco: "R$ 79,90 / 30 dias (Exclusivo Comunidade PHT Zero-Day)"
                     },
                     {
-                        id: "APT_CLOUD_MONTHLY",
-                        offer_code: "APT_CLOUD_MONTHLY",
-                        plan_name: "APT_CLOUD_MONTHLY",
-                        label: "APT Chat Cloud API — Mensal Regular (R$ 149,90/mês)",
+                        id: "APT_CLOUD_REGULAR",
+                        offer_code: "APT_CLOUD_REGULAR",
+                        plan_name: "REGULAR_30D",
+                        label: "APT Chat Cloud API — Mensal Regular / Público Externo (R$ 189,90/mês)",
+                        community_agc_required: false,
                         nda_required: false,
                         require_doc: false,
                         machine_required: false,
                         quote_required: false,
                         scope_required: false,
                         delivery_modality: "API_CLOUD",
-                        preco: "R$ 149,90 / mês"
+                        preco: "R$ 189,90 / 30 dias (Público Externo — Acesso Direto)"
                     },
                     {
                         id: "LOCAL_B2B",
                         offer_code: "APT_LOCAL_B2B",
                         plan_name: "LOCAL_B2B",
-                        label: "APT Chat Local B2B — Instalação Dedicada (Exige NDA + HWID)",
+                        label: "APT Chat Local Dedicada — Exclusivo Comunidade PHT Zero-Day (R$ 79,90 — NDA + HWID)",
+                        community_agc_required: true,
                         nda_required: true,
                         require_doc: true,
                         machine_required: true,
                         quote_required: false,
                         scope_required: false,
                         delivery_modality: "LOCAL_INSTALL",
-                        preco: "R$ 79,90 (Licença Local vinculada a HWID + NDA)"
+                        preco: "R$ 79,90 (Exclusivo Comunidade PHT Zero-Day — NDA + HWID)"
                     }
                 ]
             },
@@ -1750,6 +1753,7 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
             sku: null,
             metodoSelecionado: null,
             ndaRequired: false,
+            communityAgcRequired: false,
             requireDoc: false,
             machineRequired: false,
             deliveryModality: "LOCAL_INSTALL",
@@ -1781,7 +1785,7 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
             errBox.style.display = "block";
         }
 
-        const AEGIS_LOCKED_SKUS = new Set(["SKU_02", "SKU_03", "SKU_04", "SKU_06"]);
+        const AEGIS_LOCKED_SKUS = new Set(["SKU_03", "SKU_04", "SKU_06"]);
 
         function iniciarFluxoAegis(sku, evt) {
             if (AEGIS_LOCKED_SKUS.has(sku)) {
@@ -1881,6 +1885,8 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
 
         function aplicarRegrasDinamicas(regra) {
             const exigeNda = Boolean(regra.nda_required);
+            const exigeAgcComunidade = Boolean(regra.community_agc_required);
+            estadoModalAtual.communityAgcRequired = exigeAgcComunidade;
             const exigeDoc = Boolean(regra.require_doc);
             const exigeHwid = Boolean(regra.machine_required);
             const quoteRequired = Boolean(regra.quote_required);
@@ -1987,6 +1993,7 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
             const contato = (document.getElementById("inputContato")?.value || "").trim();
             const hwidRaw = (document.getElementById("inputHwid")?.value || "").trim();
             const payerRaw = (document.getElementById("inputPayer")?.value || "").trim();
+
             const escopoRaw = (document.getElementById("inputEscopo")?.value || "").trim();
 
             const enderecoRaw = (document.getElementById("inputEndereco")?.value || "").trim();
@@ -2179,3 +2186,4 @@ Diagnóstico profundo de infraestruturas críticas, modelagem avançada de amea�
 
 </body>
 </html>
+	
