@@ -1073,16 +1073,16 @@
   </style>
 
 <style id="pht-no-boot">
-.boot-head { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+#boot-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 html, body { overflow: auto !important; }
 </style>
 </head>
 <body>
 
   <!-- ================= 1. TELA DE BOOT ================= -->
-  <div id="boot-overlay" role="dialog" aria-label="Inicialização PHT Security System">
+  <div id="boot-overlay" role="dialog" aria-label="Inicialização PHT Security System" style="display:none !important; visibility:hidden !important; pointer-events:none !important;">
     <div class="boot-box">
-      <div class="boot-head" style="display:none !important; visibility:hidden !important; pointer-events:none !important;">
+      <div class="boot-head">
         <span>PHT // AEGIS BOOTLOADER v3.0</span>
         <span>ZERO-TRUST</span>
       </div>
