@@ -1214,7 +1214,7 @@
             <div class="lab-split">
               <div class="lab-copy">
                 <h3>Borda Blindada & Defesa Dinâmica (AMTD)</h3>
-                <p>Nenhuma porta sensível fica exposta diretamente. O tráfego passa por Nginx + Túnel Cloudflare + Proxy Reverse com <strong>Automated Moving Target Defense (AMTD)</strong> em modo <code>ENFORCE</code>.</p>
+                <p>Nenhuma porta sensível fica exposta diretamente. O tráfego passa por PHT Proxy + Proxy Reverse com <strong>Automated Moving Target Defense (AMTD)</strong> em modo <code>ENFORCE</code>.</p>
                 <ul class="cmd-list">
                   <li><code>Proxy Reverse & Workers C2</code> — Contenção de flood, SQLi, Path Traversal e payload overflow na borda (HTTP 403) antes de tocar a aplicação.</li>
                   <li><code>Atuador AMTD</code> — Rotaciona rotas/upstreams automaticamente com healthcheck e rollback controlado quando detecta reconhecimento hostil.</li>
@@ -1818,7 +1818,7 @@
         `  !sair         - Fecha o mini-terminal`,
       '!arquitetura':
         `[ARQUITETURA PHT / AEGIS]\n` +
-        `1. Borda: Nginx + Túnel Cloudflare + AMTD (Alvo Móvel em ENFORCE)\n` +
+        `1. Borda: PHT Proxy + Proxy Reverse + AMTD (Alvo Móvel em ENFORCE)\n` +
         `2. Kernel: eBPF Ring-0 (execve, process_exit_cleanup, socket_connect, mmap)\n` +
         `3. Defesa: Matriz MITRE ATT&CK + Virtual Patches + propagação via FastAPI\n` +
         `4. IA: Phantom Poliglota conectada ao Vault Obsidian e Aegis Commerce`,
