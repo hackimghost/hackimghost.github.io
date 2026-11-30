@@ -1076,6 +1076,64 @@
 #boot-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 html, body { overflow: auto !important; }
 </style>
+<style id="hackimghost-community-layout">
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+  }
+  .b2b-redirect-box {
+    margin-top: 28px;
+    padding: 26px 28px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(8, 18, 28, 0.96), rgba(5, 8, 14, 0.98));
+    border: 1px solid rgba(0, 229, 255, 0.42);
+    border-left: 4px solid #00e5ff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 0 28px rgba(0, 229, 255, 0.10);
+  }
+  .b2b-redirect-box h3 {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    color: #00e5ff;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .b2b-redirect-box p {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    max-width: 660px;
+    margin: 0;
+  }
+  .btn-b2b-portal {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    background: rgba(0, 229, 255, 0.12);
+    border: 1.5px solid #00e5ff;
+    color: #00e5ff;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-b2b-portal:hover {
+    background: #00e5ff;
+    color: #000;
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.45);
+    transform: translateY(-2px);
+  }
+  @media (max-width: 820px) {
+    .pricing-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -1111,6 +1169,7 @@ html, body { overflow: auto !important; }
         <a href="#vitrine">Skills & Marketplace</a>
         <a href="#pilares">Engenharia</a>
         <a href="#comunidade">Comunidade</a>
+        <a href="https://pht-security.github.io" target="_blank" rel="noopener" style="color:var(--cyan);">Portal B2B ↗</a>
       </nav>
 
       <div class="nav-cta">
@@ -1330,53 +1389,14 @@ html, body { overflow: auto !important; }
             <div class="pricing-value-note">Cloud API Mensal ou Local Dedicada (B2B).</div>
             <button type="button" data-aegis-sku="SKU_02" onclick="iniciarFluxoAegis('SKU_02', event)" class="btn-purchase featured-btn">[ ADQUIRIR APT CHAT ]</button>
           </div>
+        </div>
 
-          <div class="pricing-card">
-            <div class="pricing-tag">// RED TEAM / INSTITUCIONAL</div>
-            <div class="pricing-name">Ghost Protocol</div>
-            <div class="pricing-audience">Red Teams / Organizações Especializadas</div>
-            <div class="pricing-desc">Framework avançado de emulação de adversários, modelagem de ameaças e orquestração Red Team com canais blindados via redes overlay criptografadas, Environmental Jitter e motor GhostMutator. Disponibilização restrita mediante qualificação B2B e escopo formal.</div>
-            <div class="pricing-value">Sob Consulta</div>
-            <div class="pricing-value-note">Licenciamento e implantação especializados.</div>
-            <button type="button" data-aegis-sku="SKU_03" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
+        <div class="b2b-redirect-box">
+          <div>
+            <h3>[ SOLUÇÕES CORPORATIVAS & B2B — PHT SECURITY SYSTEM ]</h3>
+            <p>Procurando implantação dedicada do <strong>Aegis C2 (eBPF Ring-0 & AMTD)</strong>, <strong>Consultoria de Arquitetura</strong> ou licenciamento institucional da <strong>Phantom</strong> sob NDA? Acesse nosso portal corporativo oficial.</p>
           </div>
-
-          <div class="pricing-card">
-            <div class="pricing-tag">// INFRAESTRUTURA & DEFESA</div>
-            <div class="pricing-name">Aegis</div>
-            <div class="pricing-audience">Empresas / Infraestrutura Corporativa</div>
-            <div class="pricing-desc">
-              <strong>Aegis C2 — Soberania e Defesa Corporativa:</strong><br>
-              • <strong>Tier 1 (Commerce Control):</strong> Gestão comercial, liquidação soberana (Pix, BTC, LTC, XMR) e API.<br>
-              • <strong>Tier 2 (Security & Edge Defense):</strong> Blindagem eBPF, AMTD em enforce, proxy reverso e MITRE ATT&CK.<br>
-              • <strong>Tier 3 (Enterprise Full):</strong> Solução irrestrita com Neo4j e IA local guiada por Obsidian.
-            </div>
-            <div class="pricing-value">Sob Consulta</div>
-            <div class="pricing-promo">🔥 Exclusividade para usuários da comunidade PHT Zero-Day</div>
-            <div class="pricing-value-note">/ ano — Base Commerce Control. Edge Defense e Enterprise sob qualificação B2B.</div>
-            <button type="button" data-aegis-sku="SKU_04" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
-          </div>
-
-          <div class="pricing-card">
-            <div class="pricing-tag">// CONSULTORIA</div>
-            <div class="pricing-name">Consultoria PHT</div>
-            <div class="pricing-audience">Empresas / B2B Premium</div>
-            <div class="pricing-desc">Arquitetura de Segurança, Engenharia Ofensiva & Resiliência C2: diagnóstico profundo de infraestruturas críticas, modelagem avançada de ameaças e implantação de contramedidas baseadas em engenharia de kernel (eBPF) e Defesa Ativa em Movimento (AMTD).</div>
-            <div class="pricing-value">R$ 3.500,00</div>
-            <div class="pricing-promo">🔥 Black Friday</div>
-            <div class="pricing-value-note">Por contratação — escopo de 5 a 7 dias (com ou sem NDA).</div>
-            <button type="button" data-aegis-sku="SKU_05" onclick="iniciarFluxoAegis('SKU_05', event)" class="btn-purchase">[ AGENDAR CONSULTORIA ]</button>
-          </div>
-
-          <div class="pricing-card featured">
-            <div class="pricing-tag">// GOVERNAMENTAL / INSTITUCIONAL</div>
-            <div class="pricing-name">Phantom (APT)</div>
-            <div class="pricing-audience">Governo / Perícia / Investigação / Órgãos Públicos</div>
-            <div class="pricing-desc">Plataforma avançada de IA multiagente, investigação digital, análise técnica e correlação de evidências. Recuperação de conhecimento local no Vault Obsidian, persistência em grafos Neo4j e operação air-gapped sob requisitos institucionais e de estado.</div>
-            <div class="pricing-value">Sob Consulta</div>
-            <div class="pricing-value-note">Licenciamento institucional e implantação dedicada.</div>
-            <button type="button" data-aegis-sku="SKU_06" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
-          </div>
+          <a href="https://pht-security.github.io" target="_blank" rel="noopener" class="btn-b2b-portal">Acessar Portal B2B →</a>
         </div>
       </div>
     </section>
@@ -1831,10 +1851,10 @@ html, body { overflow: auto !important; }
         `• ARQUITETO -> Topologia de sistemas e segurança by design\n` +
         `• FORJA     -> Código de produção (Rust, Zig, Go, Python, Assembly, SCADA)`,
       '!planos':
-        `[AEGIS COMMERCE CONTROL // SKUs ATIVOS]\n` +
-        `• [SKU_01] Comunidade VIP  -> R$ 29,90/mês | R$ 297,00/ano\n` +
-        `• [SKU_02] APT Chat        -> R$ 79,90 (Comunidade) | R$ 189,90 (Externo)\n` +
-        `• [SKU_05] Consultoria PHT -> R$ 3.500,00 (Escopo 5–7 dias)`,
+        `[COMUNIDADE & ACESSO DIRETO]\n` +
+        `• [SKU_01] Comunidade VIP -> R$ 29,90/mês | R$ 297,00/ano\n` +
+        `• [SKU_02] APT Chat       -> R$ 79,90 (Comunidade) | R$ 189,90 (Externo)\n` +
+        `• Soluções B2B / Aegis C2 / Consultoria -> https://pht-security.github.io`,
       '!skills':
         `[LOJA DE SKILLS // VAULT OBSIDIAN]\n` +
         `• Pack Kairos Completo (~50+ módulos) -> R$ 247,00 / US$ 45.00\n` +
