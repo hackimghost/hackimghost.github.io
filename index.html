@@ -1134,6 +1134,29 @@ html, body { overflow: auto !important; }
     .pricing-grid { grid-template-columns: 1fr !important; }
   }
 </style>
+<style id="pht-p1-funnel">
+  .dia1-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .dia1-card { background: var(--bg-panel); border: 1px solid var(--border-soft); border-left: 3px solid var(--emerald); border-radius: var(--radius); padding: 18px 20px; }
+  .dia1-num { font-family: var(--mono); font-size: 0.78rem; color: var(--emerald); margin-bottom: 4px; letter-spacing: 1px; }
+  .dia1-card p { color: #e2e6ee; font-size: 0.95rem; margin: 0; }
+  .dia1-example { padding: 16px 20px; border-radius: 8px; background: rgba(255, 215, 0, 0.06); border: 1px solid rgba(255, 215, 0, 0.32); color: #f1e6b8; font-size: 0.93rem; }
+  .simple-line { margin-bottom: 14px; padding: 10px 14px; border-radius: 6px; background: rgba(0, 255, 136, 0.07); border-left: 3px solid var(--emerald); color: #d8f5e6; font-size: 0.92rem; }
+  .post-plans-cta { margin-top: 26px; text-align: center; }
+  .post-plans-cta .btn-primary { display: inline-block; }
+  .b2b-discrete { margin-top: 0; padding: 18px 22px; border-radius: 8px; background: rgba(11, 14, 20, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .b2b-discrete h3 { font-family: var(--display); font-size: 1.15rem; color: #cbd5e1; margin-bottom: 4px; }
+  .b2b-discrete p { color: var(--muted); font-size: 0.86rem; max-width: 640px; margin: 0; }
+  .btn-b2b-subtle { padding: 10px 16px; border-radius: 6px; font-family: var(--mono); font-size: 0.8rem; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--cyan); background: transparent; transition: all 0.2s ease; white-space: nowrap; }
+  .btn-b2b-subtle:hover { background: rgba(0, 229, 255, 0.14); }
+  .arsenal-details { background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 22px 24px; }
+  .arsenal-details summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 6px; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border); background: rgba(255, 26, 26, 0.08); color: #fff; margin-top: 14px; }
+  .arsenal-details summary::-webkit-details-marker { display: none; }
+  .arsenal-details summary:hover { border-color: var(--gold); color: var(--gold); }
+  .arsenal-details[open] summary { margin-bottom: 24px; }
+  .btn-link-sec { display: inline-flex; align-items: center; padding: 13px 18px; border-radius: 6px; font-family: var(--mono); font-size: 0.86rem; border: 1px solid rgba(255,255,255,0.22); color: #e2e8f0; background: rgba(255,255,255,0.03); transition: all 0.2s ease; }
+  .btn-link-sec:hover { border-color: var(--emerald); color: var(--emerald); }
+  @media (max-width: 720px) { .dia1-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1164,12 +1187,11 @@ html, body { overflow: auto !important; }
       </a>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#arquitetura">Arquitetura</a>
+        <a href="#dia1">Dia 1</a>
         <a href="#planos">Planos</a>
-        <a href="#vitrine">Skills & Marketplace</a>
-        <a href="#pilares">Engenharia</a>
-        <a href="#comunidade">Comunidade</a>
-        <a href="https://pht-security.github.io" target="_blank" rel="noopener" style="color:var(--cyan);">Portal B2B ↗</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#vitrine">Arsenal</a>
+        <a href="https://pht-security.github.io/" target="_blank" rel="noopener" style="color:var(--cyan);">Portal B2B ↗</a>
       </nav>
 
       <div class="nav-cta">
@@ -1185,27 +1207,18 @@ html, body { overflow: auto !important; }
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge">[!] ENGENHARIA REAL & IA SOBERANA // DO ZERO À PRÁTICA</div>
+          <div class="hero-badge">[!] COMUNIDADE PHT ZERO-DAY // DO ZERO À PRÁTICA</div>
           <h1>
             Não copie código.<br />
             <span class="hl-gold">Aprenda na prática</span> e <span class="hl-red">forje suas ferramentas</span>.
           </h1>
           <p class="hero-desc">
-            Não geramos certificados de papel — geramos <strong>domínio técnico real</strong>. Aprenda redes, arquitetura, programação e defesa ativa usando a IA como um professor sênior 24/7, e multiplique seus resultados com a <strong>Phantom</strong> rodando no seu ambiente com memória em <strong>Obsidian (.md)</strong> e <strong>Neo4j</strong>.
+            Não geramos certificados de papel — geramos <strong>domínio técnico real</strong>. Aprenda redes, arquitetura, programação e defesa ativa usando a IA como um professor sênior 24/7, com a <strong>Phantom</strong> rodando no seu ambiente.
           </p>
 
-          <div class="stack-pills">
-            <span class="pill emerald">eBPF Ring-0</span>
-            <span class="pill gold">AMTD Enforce</span>
-            <span class="pill">MITRE ATT&CK</span>
-            <span class="pill">Phantom IA</span>
-            <span class="pill">Aegis C2</span>
-            <span class="pill">FastAPI / Rust / Go</span>
-          </div>
-
           <div class="hero-ctas">
-            <a href="#planos" class="btn-primary">Entrar na Comunidade & Phantom</a>
-            <a href="#arquitetura" class="btn-emerald">Ver Lab & Arquitetura</a>
+            <button type="button" onclick="iniciarFluxoAegis('SKU_01', event)" class="btn-primary">Entrar na Comunidade Zero-Day — R$ 29,90/mês</button>
+            <a href="#planos" class="btn-link-sec">Ver a Phantom IA — R$ 79,90/mês para membros</a>
           </div>
         </div>
 
@@ -1220,152 +1233,56 @@ html, body { overflow: auto !important; }
               <strong>PHT</strong>
               <span>SECURITY SYSTEM</span>
             </div>
-            <div class="float-tag top">● ENFORCE // ONLINE</div>
-            <div class="float-tag bottom">KERNEL: eBPF RING-0</div>
+            <div class="float-tag top">● APRENDIZADO NA PRÁTICA</div>
+            <div class="float-tag bottom">PHANTOM IA // AMBIENTE LOCAL</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================= 4. BARRA DE ACESSO RÁPIDO ================= -->
-    <div class="quick-bar">
-      <div class="container quick-grid">
-        <a class="quick-item" href="https://hackimghost.github.io/pht-terminal/" target="_blank" rel="noopener">
-          <div><strong>Web Terminal</strong><small>Acesso autenticado à Phantom</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="quick-item" href="#planos">
-          <div><strong>Planos & Checkout</strong><small>Aegis Commerce Control Live</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="quick-item" href="#vitrine" data-jump-filter="skill">
-          <div><strong>Loja de Skills</strong><small>Playbooks & Vault Obsidian</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="quick-item" href="#vitrine" data-jump-filter="marketplace">
-          <div><strong>Marketplace PHT</strong><small>Frameworks, Defesas & Tools</small></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- ================= 5. PAINEL INTERATIVO COM ABAS (SPA) ================= -->
-    <section id="arquitetura">
+    <section id="dia1" style="padding: 36px 0 48px;">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">// TOPOLOGIA REAL EM PRODUÇÃO</div>
-          <h2 class="sec-title">Lab de Arquitetura Interativo</h2>
-          <p class="sec-sub">Navegue pelos módulos reais do ecossistema PHT / Aegis / Phantom. Clique nas abas abaixo para inspecionar cada camada.</p>
-          <div style="margin-top:16px;padding:14px 18px;border-radius:8px;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);border-left:4px solid #00e5ff;font-size:0.88rem;color:#d6e4f0;"><strong>[ COMPROMISSO DE PESQUISA & DEFESA ]</strong> Não comercializamos nenhum tipo de ferramenta para fins ilícitos ou mau uso. Todas as demonstrações são testes verificados exclusivamente em laboratório próprio, voltados para preparar iniciantes, devs e CTOs para a defesa contra ataques modernos com IA.</div>
+          <div class="sec-kicker">// PRIMEIROS PASSOS</div>
+          <h2 class="sec-title">O que você recebe no dia 1</h2>
+          <p class="sec-sub">Sem teoria infinita nem curso gravado para encher linguiça. Você entra e já começa a construir sua base técnica.</p>
         </div>
 
-        <div class="terminal-window">
-          <div class="term-topbar">
-            <div class="term-dots">
-              <i class="d-red"></i><i class="d-yel"></i><i class="d-grn"></i>
-            </div>
-            <div class="term-title">operator@pht-aegis:~/architecture$</div>
+        <div class="dia1-grid">
+          <div class="dia1-card">
+            <div class="dia1-num">01 // ACOMPANHAMENTO</div>
+            <p>Acesso ao grupo direto da Comunidade Zero-Day</p>
           </div>
+          <div class="dia1-card">
+            <div class="dia1-num">02 // MÉTODO PRÁTICO</div>
+            <p>PDFs modulares: como transformar a IA no seu professor sênior 24/7</p>
+          </div>
+          <div class="dia1-card">
+            <div class="dia1-num">03 // AMBIENTE PRÓPRIO</div>
+            <p>Phantom com memória em Obsidian (.md) e Neo4j, rodando no seu ambiente</p>
+          </div>
+          <div class="dia1-card">
+            <div class="dia1-num">04 // PROTEÇÃO REAL</div>
+            <p>Catálogo de CVEs para proteger seu ambiente</p>
+          </div>
+        </div>
 
-          <div class="term-tabs" role="tablist">
-            <button class="tab-btn active" data-tab="tab-borda" role="tab">./borda-amtd</button>
-            <button class="tab-btn" data-tab="tab-kernel" role="tab">./kernel-ebpf-mitre</button>
-            <button class="tab-btn" data-tab="tab-phantom" role="tab">./phantom-agentes</button>
-            <button class="tab-btn" data-tab="tab-commerce" role="tab">./aegis-commerce</button>
-          </div>
-
-          <!-- ABA 1: BORDA & AMTD -->
-          <div class="tab-panel active" id="tab-borda">
-            <div class="lab-split">
-              <div class="lab-copy">
-                <h3>Borda Blindada & Defesa Dinâmica (AMTD)</h3>
-                <p>Nenhuma porta sensível fica exposta diretamente. O tráfego passa por PHT Proxy + Proxy Reverse com <strong>Automated Moving Target Defense (AMTD)</strong> em modo <code>ENFORCE</code>.</p>
-                <ul class="cmd-list">
-                  <li><code>Proxy Reverse & Workers C2</code> — Contenção de flood, SQLi, Path Traversal e payload overflow na borda (HTTP 403) antes de tocar a aplicação.</li>
-                  <li><code>Atuador AMTD</code> — Rotaciona rotas/upstreams automaticamente com healthcheck e rollback controlado quando detecta reconhecimento hostil.</li>
-                  <li><code>Autenticação Zero-Trust</code> — Validação de Bearer Token em banco canônico com isolamento estrito por tenant e controle de cota.</li>
-                </ul>
-              </div>
-              <div class="shot-card">
-                <div class="shot-cap">[ CAPTURA REAL // PHT AEGISNET RADAR — FLUXO AO VIVO ]</div>
-                <img src="assets/aegis-live.png" alt="Aegis-Core Monitoramento Tático Live" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 2: KERNEL eBPF & MITRE -->
-          <div class="tab-panel" id="tab-kernel">
-            <div class="lab-split">
-              <div class="lab-copy">
-                <h3>Telemetria Ring-0 (eBPF) & Vacinas MITRE ATT&CK</h3>
-                <p>Monitoramento direto no núcleo do Linux em milissegundos, correlacionado à matriz <strong>MITRE ATT&CK</strong> para gerar bloqueios e virtual patches instantâneos.</p>
-                <ul class="cmd-list">
-                  <li><code>4 Ganchos eBPF Ring-0</code> — <code>execve</code>, <code>process_exit_cleanup</code>, <code>socket_connect</code> e <code>mmap</code> vigiando o comportamento real dos processos no host.</li>
-                  <li><code>Anti-SSRF & SIGKILL</code> — Tentativas de reverse shell ou acesso indevido a metadados internos são abatidas direto no kernel.</li>
-                  <li><code>Virtual Patches & CTI</code> — Correlação automática de TTPs, fila de alertas MITRE e propagação rápida de regras defensivas via FastAPI.</li>
-                </ul>
-              </div>
-              <div class="shot-card">
-                <div class="shot-cap">[ CAPTURA REAL // PAINEL 05 — MATRIZ MITRE ATT&CK & VIRTUAL PATCHES ]</div>
-                <img src="assets/aegis-mitre.png" alt="Painel 05 Matriz MITRE ATT&CK" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 3: PHANTOM & 6 SUB-AGENTES -->
-          <div class="tab-panel" id="tab-phantom">
-            <div class="lab-split">
-              <div class="lab-copy">
-                <h3>Phantom — IA Poliglota & 6 Sub-Agentes</h3>
-                <p>Orquestradora autônoma conectada ao <strong>Vault Obsidian</strong> e memória operacional em grafos, operando em ambiente isolado com modo autônomo (padrão Codex / ReAct).</p>
-                <ul class="cmd-list">
-                  <li><code>6 Sub-Agentes Autorizados</code> — <code>VANGUARD</code> (OSINT), <code>SHIELD</code> (Defesa), <code>ESPECTRO</code> (Análise), <code>ORACULO</code> (Correlação), <code>ARQUITETO</code> (Design) e <code>FORJA</code> (Código em Rust, Zig, Go, Python, Assembly e SCADA).</li>
-                  <li><code>Teclado Tático Web</code> — Comandos nativos <code>!ajuda</code>, <code>!limpar</code>, <code>!diag</code>, <code>!vanguard</code>, <code>!alvo</code> e listagem direta de Skills desbloqueadas.</li>
-                  <li><code>Blindagem de Saída</code> — Filtro anti-SSRF, sanitização de resposta e avaliação de perímetro externo logo no login.</li>
-                </ul>
-              </div>
-              <div style="display:grid; gap:14px;">
-                <div class="shot-card">
-                  <div class="shot-cap">[ 01 // PHANTOM — RAIO-X DE ARQUITETURA & DETECÇÃO DE CONFLITOS ]</div>
-                  <img src="assets/phantom-raiox.jpg" alt="Phantom Raio-X de Arquitetura" />
-                </div>
-                <div class="shot-card">
-                  <div class="shot-cap">[ 02 // ENTREGA & VALIDAÇÃO E2E EM PRODUÇÃO ]</div>
-                  <img src="assets/phantom-entrega.jpg" alt="Phantom Implementação e Validação E2E" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 4: AEGIS COMMERCE CONTROL -->
-          <div class="tab-panel" id="tab-commerce">
-            <div class="lab-split">
-              <div class="lab-copy">
-                <h3>Aegis // Commerce Control Soberano</h3>
-                <p>Esteira comercial própria em CLI e API, sem dependência de gateways terceirizados, com rastreabilidade forense ponta a ponta.</p>
-                <ul class="cmd-list">
-                  <li><code>Pagamentos Diretos</code> — Suporte a PIX e Cripto (BTC, LTC, XMR) com conferência verificada, idempotência e proteção contra referências duplicadas.</li>
-                  <li><code>Integridade Criptográfica</code> — Manifestos de release assinados com <code>SHA-256</code> e <code>Ed25519</code>, proteção anti-rollback e vinculação de licença.</li>
-                  <li><code>Qualificação & NDA</code> — Módulos restritos de Red/Purple Team passam por triagem de escopo autorizado e assinatura de NDA antes da liberação.</li>
-                </ul>
-              </div>
-              <div class="shot-card">
-                <div class="shot-cap">[ CAPTURA REAL // PHT AEGIS COMMERCE CONTROL — ENGINE DE PRODUÇÃO ]</div>
-                <img src="assets/aegis-commerce.jpg" alt="PHT Aegis Commerce Control CLI" />
-              </div>
-            </div>
-          </div>
+        <div class="dia1-example">
+          <strong>Exemplo de primeira sessão:</strong> você cola um código que não entende, a Phantom explica linha por linha, e você sai com a sua primeira ferramenta forjada.
         </div>
       </div>
     </section>
+
+    
 
     <!-- ================= 6. PLANOS & SOLUÇÕES (AEGIS C2 CHECKOUT LIVE) ================= -->
     <section id="planos" class="pricing-section">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">// CHECKOUT INTEGRADO AEGIS C2</div>
+          <div class="sec-kicker">// ENTRADA SIMPLES E DIRETA</div>
           <h2 class="sec-title">Planos & Soluções PHT</h2>
-          <p class="sec-sub">Pedidos registrados diretamente no <strong>Aegis Commerce Control</strong> (PIX, BTC, LTC, XMR) com chave de idempotência, conferência manual e protocolo NDA.</p>
+          <p class="sec-sub">Escolha seu plano e conclua o pedido direto nesta página via <strong>Pix ou Cripto (BTC, LTC, XMR)</strong> — sem precisar usar terminal.</p>
         </div>
 
         <div class="pricing-grid">
@@ -1392,12 +1309,22 @@ html, body { overflow: auto !important; }
           </div>
         </div>
 
-        <div class="b2b-redirect-box">
+        <div class="post-plans-cta">
+          <button type="button" onclick="iniciarFluxoAegis('SKU_01', event)" class="btn-primary">Entrar na Comunidade Zero-Day — R$ 29,90/mês</button>
+        </div>
+    </section>
+
+    
+
+    <!-- ================= SAÍDA DISCRETA B2B ================= -->
+    <section id="b2b-saida" style="padding: 28px 0;">
+      <div class="container">
+        <div class="b2b-discrete">
           <div>
-            <h3>[ SOLUÇÕES CORPORATIVAS & B2B — PHT SECURITY SYSTEM ]</h3>
-            <p>Procurando implantação dedicada do <strong>Aegis C2 (eBPF Ring-0 & AMTD)</strong>, <strong>Consultoria de Arquitetura</strong> ou licenciamento institucional da <strong>Phantom</strong> sob NDA? Acesse nosso portal corporativo oficial.</p>
+            <h3>Soluções Corporativas & B2B — PHT Security System</h3>
+            <p>Busca implantação dedicada do Aegis, consultoria de arquitetura ou licenciamento institucional da Phantom sob NDA? Acesse o portal corporativo.</p>
           </div>
-          <a href="https://pht-security.github.io" target="_blank" rel="noopener" class="btn-b2b-portal">Acessar Portal B2B →</a>
+          <a href="https://pht-security.github.io/" target="_blank" rel="noopener" class="btn-b2b-subtle">Acessar Portal B2B →</a>
         </div>
       </div>
     </section>
@@ -1405,13 +1332,17 @@ html, body { overflow: auto !important; }
     <!-- ================= 7. VITRINE DUAL (SKILLS + MARKETPLACE) ================= -->
     <section id="vitrine">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">// ARSENAL & PLAYBOOKS (WEB TERMINAL)</div>
-          <h2 class="sec-title">Loja de Skills & Marketplace PHT</h2>
-          <p class="sec-sub">Itens liberados diretamente dentro do <strong>Web Terminal da Phantom</strong> após autenticação com seu Bearer Token.</p>
-        </div>
+        <div class="arsenal-details-wrap">
+          <div class="sec-head" style="margin-bottom: 18px;">
+            <div class="sec-kicker">// MÓDULO AVANÇADO</div>
+            <h2 class="sec-title">Arsenal avançado — só depois da base</h2>
+            <p class="sec-sub">Ferramentas e playbooks avançados para quem já passou pela base da comunidade. Acesso mediante qualificação e, quando aplicável, NDA.</p>
+            <div style="margin-top:14px;padding:12px 16px;border-radius:8px;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);border-left:4px solid #00e5ff;font-size:0.86rem;color:#d6e4f0;"><strong>[ COMPROMISSO DE PESQUISA & DEFESA ]</strong> Não comercializamos nenhum tipo de ferramenta para fins ilícitos ou mau uso. Todo o conteúdo destina-se exclusivamente a educação técnica, pesquisa defensiva e ambientes autorizados.</div>
+          </div>
 
-        <div class="filter-bar">
+          <details class="arsenal-details">
+            <summary>▸ Ver arsenal avançado (Skills & Marketplace)</summary>
+            <div class="filter-bar">
           <button class="filter-btn active" data-filter="all">Todos (6)</button>
           <button class="filter-btn" data-filter="skill">Skills Vault (3)</button>
           <button class="filter-btn" data-filter="marketplace">Marketplace PHT (3)</button>
@@ -1477,6 +1408,9 @@ html, body { overflow: auto !important; }
             <img src="assets/pht-marketplace.png" alt="Marketplace de Frameworks e Defesas PHT" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
           </div>
         </div>
+      
+          </details>
+        </div>
       </div>
     </section>
 
@@ -1513,7 +1447,7 @@ html, body { overflow: auto !important; }
             <p><strong>Trilha prática em 4 etapas (sem depender de faculdade ou curso caro):</strong><br/>1) Fundamentos reais de redes, DNS, portas, sockets e Linux.<br/>2) Método anti-copia-e-cola: pedir explicações, cruzar modelos de IA e identificar padrões.<br/>3) Construir e treinar seu próprio ecossistema local com Obsidian + Neo4j.<br/>4) Forjar suas próprias ferramentas de auditoria e defesa ativa com autonomia total.</p>
           </div>
           <div class="community-actions">
-            <button type="button" onclick="iniciarFluxoAegis('SKU_01', event)" class="btn-emerald">Entrar na Comunidade VIP</button>
+            <button type="button" onclick="iniciarFluxoAegis('SKU_01', event)" class="btn-emerald">Entrar na Comunidade Zero-Day — R$ 29,90/mês</button>
             <a href="https://hackimghost.github.io/pht-terminal/" target="_blank" rel="noopener" class="btn-primary">Abrir Web Terminal</a>
           </div>
         </div>
@@ -1853,8 +1787,8 @@ html, body { overflow: auto !important; }
         `• FORJA     -> Código de produção (Rust, Zig, Go, Python, Assembly, SCADA)`,
       '!planos':
         `[COMUNIDADE & ACESSO DIRETO]\n` +
-        `• [SKU_01] Comunidade VIP -> R$ 29,90/mês | R$ 297,00/ano\n` +
-        `• [SKU_02] APT Chat       -> R$ 79,90 (Comunidade) | R$ 189,90 (Externo)\n` +
+        `• [SKU_01] Comunidade PHT Zero-Day -> R$ 29,90/mês | R$ 297,00/ano\n` +
+        `• [SKU_02] Phantom IA     -> R$ 79,90 (Comunidade) | R$ 189,90 (Externo)\n` +
         `• Soluções B2B / Aegis C2 / Consultoria -> https://pht-security.github.io`,
       '!skills':
         `[LOJA DE SKILLS // VAULT OBSIDIAN]\n` +
@@ -1941,7 +1875,7 @@ html, body { overflow: auto !important; }
 
     const AEGIS_SKU_RULES = {
       "SKU_01": {
-        nome: "Comunidade VIP",
+        nome: "Comunidade PHT Zero-Day",
         product_code: "COMUNIDADE_VIP",
         preco: "R$ 29,90/mês | ou R$ 297,00/ano",
         metodos: ["PIX", "BTC", "LTC", "XMR"],
