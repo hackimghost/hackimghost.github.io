@@ -1199,6 +1199,388 @@ html, body { overflow: auto !important; }
   .tech-details p { font-size: 0.84rem !important; color: #b5bcc8 !important; margin-bottom: 10px !important; }
   .tech-details .cmd-list li { font-size: 0.8rem !important; padding: 8px 10px !important; }
 </style>
+
+<style id="pht-brutalismo-mono">
+  /* PHT // BRUTALISMO MONOCROMATICO + CHROME ESPELHADO (@hackimghost) */
+  :root {
+    --bg: #000000 !important;
+    --bg-panel: #070708 !important;
+    --bg-card: #0a0a0c !important;
+    --border: rgba(255, 255, 255, 0.22) !important;
+    --border-soft: rgba(255, 255, 255, 0.12) !important;
+    --red: #dc2626 !important;
+    --red-dark: #7f1d1d !important;
+    --gold: #e4e4e7 !important;
+    --emerald: #e5e5e5 !important;
+    --cyan: #d4d4d8 !important;
+    --text: #e5e5e5 !important;
+    --muted: #8f949e !important;
+    --radius: 2px !important;
+
+    --bg-color: #000000 !important;
+    --blood-red: #7f1d1d !important;
+    --blood-red-glow: #dc2626 !important;
+    --cyber-yellow: #e4e4e7 !important;
+    --text-main: #e5e5e5 !important;
+    --panel-bg: #070708 !important;
+    --terminal-bg: #070708 !important;
+  }
+
+  body {
+    background-color: #000000 !important;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) !important;
+    background-size: 40px 40px !important;
+    color: #e5e5e5 !important;
+  }
+
+  .site-header {
+    background: rgba(0, 0, 0, 0.94) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .brand-dot { background: #dc2626 !important; box-shadow: none !important; }
+  .brand span { color: #9ca3af !important; }
+  .nav-links a:hover { color: #ffffff !important; }
+
+  .hero-badge {
+    background: rgba(220, 38, 38, 0.08) !important;
+    border: 1px solid rgba(220, 38, 38, 0.5) !important;
+    border-radius: 2px !important;
+    color: #e5e5e5 !important;
+  }
+  .hero h1, .sec-title, .pricing-name, .prod-card h3 {
+    color: #ffffff !important;
+    letter-spacing: 0.5px !important;
+  }
+  .hero h1 .hl-gold { color: #ffffff !important; }
+  .hero h1 .hl-red { color: #dc2626 !important; }
+  .sec-kicker, .pricing-tag { color: #dc2626 !important; }
+  .pricing-card.featured .pricing-tag { color: #e4e4e7 !important; }
+
+  /* Emblema da Onca em Traco Monocromatico */
+  .core-frame {
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: none !important;
+  }
+  .core-frame::before { border: 1px dashed rgba(255, 255, 255, 0.22) !important; }
+  .core-frame img {
+    filter: grayscale(100%) contrast(1.3) brightness(1.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .float-tag {
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 2px !important;
+    color: #e5e5e5 !important;
+    box-shadow: none !important;
+  }
+  .float-tag.top { border-color: rgba(220, 38, 38, 0.65) !important; color: #ffffff !important; }
+  .float-tag.bottom { border-color: rgba(255, 255, 255, 0.35) !important; color: #d4d4d8 !important; }
+
+  /* Botoes Primarios: Prata Cromada Espelhada */
+  .btn-primary,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled),
+  #btnSubmitOrder {
+    isolation: isolate !important;
+    background: linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #d4d4d8 24%,
+      #f4f4f5 44%,
+      #8e939d 50%,
+      #c7cbd3 72%,
+      #f1f5f9 100%
+    ) !important;
+    border: 1px solid #f4f4f5 !important;
+    border-radius: 2px !important;
+    color: #050506 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.48),
+      0 4px 18px rgba(255, 255, 255, 0.10) !important;
+    transition: transform 200ms ease, box-shadow 240ms ease, border-color 240ms ease !important;
+  }
+  .btn-primary::before,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled)::before,
+  #btnSubmitOrder::before { display: none !important; }
+  .btn-primary:hover,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled):hover,
+  #btnSubmitOrder:hover {
+    color: #000000 !important;
+    border-color: #ffffff !important;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(0, 0, 0, 0.38),
+      0 0 24px rgba(244, 244, 245, 0.42) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Botoes Secundarios: Espelho Fume / Aco Escuro */
+  .btn-emerald, .btn-sm, .btn-term-key, .prod-btn, .contact-chip, .filter-btn, .tab-btn {
+    background: linear-gradient(
+      180deg,
+      #1f2026 0%,
+      #0d0e12 48%,
+      #040406 52%,
+      #16171d 100%
+    ) !important;
+    border: 1px solid rgba(228, 228, 231, 0.32) !important;
+    border-radius: 2px !important;
+    color: #e4e4e7 !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.85) !important;
+    transition: border-color 220ms ease, box-shadow 240ms ease, color 220ms ease, transform 200ms ease !important;
+  }
+  .btn-emerald:hover, .btn-sm:hover, .btn-term-key:hover, .prod-btn:hover,
+  .contact-chip:hover, .filter-btn:hover, .tab-btn:hover {
+    border-color: rgba(255, 255, 255, 0.85) !important;
+    color: #ffffff !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 0 18px rgba(228, 228, 231, 0.28) !important;
+    transform: translateY(-1px) !important;
+  }
+  .filter-btn.active, .tab-btn.active {
+    background: linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #d4d4d8 26%,
+      #f4f4f5 46%,
+      #9ca3af 52%,
+      #d4d4d8 78%,
+      #f4f4f5 100%
+    ) !important;
+    border-color: #ffffff !important;
+    color: #050506 !important;
+    font-weight: 700 !important;
+    box-shadow: inset 0 1px 0 #ffffff, 0 0 14px rgba(228, 228, 231, 0.28) !important;
+  }
+
+  /* Cards, Paineis, Vitrine e Banner */
+  .pricing-card, .prod-card, .pillar, .quick-item, .terminal-window,
+  .shot-card, .community-banner, .decisor-box {
+    background: #070708 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+  }
+  .pricing-card, .prod-card, .community-banner {
+    border-top: 2px solid rgba(228, 228, 231, 0.45) !important;
+  }
+  .pricing-card.featured, .prod-card.featured { border-top: 2px solid #e4e4e7 !important; }
+  .pricing-card::before { display: none !important; }
+  .pricing-card:hover, .prod-card:hover, .quick-item:hover {
+    border-color: rgba(255, 255, 255, 0.62) !important;
+    box-shadow: 0 0 22px rgba(228, 228, 231, 0.12) !important;
+    transform: translateY(-2px) !important;
+  }
+  .pricing-audience { border-bottom: 1px dashed rgba(255, 255, 255, 0.18) !important; }
+  .pricing-value, .prod-price { color: #f4f4f5 !important; }
+  .prod-tag {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 2px !important;
+    color: #d4d4d8 !important;
+  }
+  .quick-item { border-left: 2px solid #e4e4e7 !important; }
+  .quick-item .arrow, .pillar h3, .lab-copy h3, .community-banner h2 { color: #ffffff !important; }
+  .cmd-list li {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 2px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 2px !important;
+  }
+  .cmd-list code, .shot-cap { color: #ffffff !important; background: #0c0c0e !important; }
+
+  /* Neutralizar estilos inline antigos */
+  [style*="0,255,136"], [style*="0, 255, 136"], [style*="#00ff88"],
+  [style*="255,215,0"], [style*="255, 215, 0"], [style*="#ffd700"],
+  [style*="0,229,255"], [style*="0, 229, 255"], [style*="#00e5ff"] {
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: none !important;
+  }
+  section [style*="color:#00ff88"], section [style*="color: #00ff88"],
+  section [style*="color:#ffd700"], section [style*="color: #ffd700"],
+  section [style*="color:#00e5ff"], section [style*="color: #00e5ff"],
+  section [style*="var(--emerald)"], section [style*="var(--gold)"], section [style*="var(--cyan)"] {
+    color: #e4e4e7 !important;
+  }
+  [style*="linear-gradient"][style*="42, 24"],
+  [style*="rgba(0, 255, 136"], [style*="rgba(255, 215, 0"],
+  [style*="rgba(0, 229, 255"], [style*="rgba(0,229,255"] {
+    background: #0a0a0d !important;
+  }
+
+  /* Link "Solucoes Corporativas & B2B" (Phantom IA) em Texto Prata Espelhado */
+  .pricing-card a[href*="pht-security"] {
+    display: inline-block !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    background: linear-gradient(
+      110deg,
+      #8e939d 0%,
+      #ffffff 24%,
+      #cbd5e1 44%,
+      #ffffff 62%,
+      #8e939d 84%,
+      #f8fafc 100%
+    ) !important;
+    background-size: 220% 100% !important;
+    background-position: 100% 0 !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    border-bottom: 1px solid rgba(228, 228, 231, 0.55) !important;
+    transition: background-position 620ms ease, filter 240ms ease, border-color 240ms ease !important;
+  }
+  .pricing-card a[href*="pht-security"]:hover {
+    background-position: 0% 0 !important;
+    border-bottom-color: #ffffff !important;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)) !important;
+  }
+
+  /* Feixe de Luz Espelhada (Reflexo Especular Prateado no Hover de Botoes e Opcoes) */
+  .btn-primary,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled),
+  #btnSubmitOrder,
+  .btn-emerald, .btn-sm, .btn-term-key, .prod-btn, .contact-chip,
+  .filter-btn, .tab-btn, .aegis-method-btn,
+  .quick-item, .pricing-card, .prod-card {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  .btn-primary::after,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled)::after,
+  #btnSubmitOrder::after,
+  .btn-emerald::after, .btn-sm::after, .btn-term-key::after, .prod-btn::after,
+  .contact-chip::after, .filter-btn::after, .tab-btn::after, .aegis-method-btn::after,
+  .quick-item::after, .pricing-card::after, .prod-card::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 3 !important;
+    top: -30% !important;
+    left: -155% !important;
+    width: 85% !important;
+    height: 165% !important;
+    pointer-events: none !important;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(228, 228, 231, 0.14) 32%,
+      rgba(255, 255, 255, 0.85) 50%,
+      rgba(228, 228, 231, 0.14) 68%,
+      rgba(255, 255, 255, 0) 100%
+    ) !important;
+    transform: skewX(-24deg) !important;
+    transition: left 680ms cubic-bezier(0.19, 1, 0.22, 1) !important;
+  }
+  .pricing-card::after, .prod-card::after {
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(228, 228, 231, 0.04) 34%,
+      rgba(255, 255, 255, 0.18) 50%,
+      rgba(228, 228, 231, 0.04) 66%,
+      rgba(255, 255, 255, 0) 100%
+    ) !important;
+  }
+  .btn-primary:hover::after,
+  .pricing-section .pricing-card .btn-purchase:not(:disabled):hover::after,
+  #btnSubmitOrder:hover::after,
+  .btn-emerald:hover::after, .btn-sm:hover::after, .btn-term-key:hover::after,
+  .prod-btn:hover::after, .contact-chip:hover::after, .filter-btn:hover::after,
+  .tab-btn:hover::after, .aegis-method-btn:hover::after,
+  .quick-item:hover::after, .pricing-card:hover::after, .prod-card:hover::after {
+    left: 155% !important;
+  }
+
+  /* Modal Aegis Checkout & Mini-Terminal */
+  .aegis-modal-box, .phantom-cli {
+    background: #050506 !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-top: 2px solid #e4e4e7 !important;
+    border-radius: 2px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92) !important;
+  }
+  .aegis-modal-header, .cli-head {
+    background: #0b0b0d !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+  .aegis-modal-title { color: #ffffff !important; text-shadow: none !important; }
+  .aegis-modal-close, .cli-close {
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #e5e5e5 !important;
+    border-radius: 2px !important;
+  }
+  .aegis-modal-close:hover, .cli-close:hover {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .aegis-sku-banner {
+    background: #0b0b0d !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-left: 3px solid #e4e4e7 !important;
+  }
+  .aegis-label, .aegis-sku-banner .sku-price { color: #ffffff !important; }
+  .aegis-input, .aegis-select {
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 2px !important;
+  }
+  .aegis-input:focus, .aegis-select:focus {
+    border-color: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .aegis-method-btn {
+    background: linear-gradient(180deg, #1b1c22 0%, #09090c 52%, #14151a 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #a3a3a3 !important;
+  }
+  .aegis-method-btn:hover { border-color: rgba(255, 255, 255, 0.8) !important; color: #ffffff !important; }
+  .aegis-method-btn.active {
+    background: linear-gradient(172deg, #ffffff 0%, #d4d4d8 28%, #f4f4f5 48%, #9ca3af 53%, #e4e4e7 100%) !important;
+    border-color: #ffffff !important;
+    color: #050506 !important;
+    box-shadow: inset 0 1px 0 #ffffff !important;
+  }
+  .aegis-legal-notice, .aegis-invoice-box {
+    background: #09090b !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .aegis-wallet-box {
+    background: #000000 !important;
+    border: 1px dashed rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+  }
+
+  /* Botao flutuante & Rodape */
+  #fab-terminal {
+    background: linear-gradient(180deg, #1f2026 0%, #070709 52%, #16171d 100%) !important;
+    border: 1.5px solid #e4e4e7 !important;
+    color: #f4f4f5 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.8) !important;
+  }
+  #fab-terminal:hover {
+    border-color: #ffffff !important;
+    box-shadow: inset 0 1px 0 #ffffff, 0 0 18px rgba(228, 228, 231, 0.35) !important;
+  }
+  footer { border-top: 1px solid rgba(255, 255, 255, 0.14) !important; }
+  .easter-hint, .easter-hint kbd {
+    color: #9ca3af !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    background: transparent !important;
+  }
+</style>
+
 </head>
 <body>
 
@@ -1255,7 +1637,7 @@ html, body { overflow: auto !important; }
             <span class="hl-gold">Aprenda na prática</span> e <span class="hl-red">forje suas ferramentas</span>.
           </h1>
           <p class="hero-desc">
-            Não geramos certificados de papel — geramos <strong>domínio técnico real</strong>. Aprenda redes, arquitetura, programação e defesa ativa usando a IA como um professor sênior 24/7, com a <strong>Phantom</strong> rodando no seu ambiente.
+            Não geramos certificados de papel — geramos <strong>domínio técnico real</strong>. Aprenda redes, arquitetura, programação e defesa ativa usando a IA uma IA sem censura e sem logs na nuvem, com a <strong>Phantom</strong> rodando no seu ambiente.
           </p>
 
           <div class="hero-ctas">
@@ -1298,7 +1680,7 @@ html, body { overflow: auto !important; }
           </div>
           <div class="dia1-card">
             <div class="dia1-num">02 // MÉTODO PRÁTICO</div>
-            <p>PDFs modulares: como transformar a IA no seu professor sênior 24/7</p>
+            <p>PDFs modulares: como operar uma IA sem censura no seu ambiente, sem logs na nuvem</p>
           </div>
           <div class="dia1-card">
             <div class="dia1-num">03 // AMBIENTE PRÓPRIO</div>
@@ -1332,7 +1714,7 @@ html, body { overflow: auto !important; }
             <div class="pricing-tag">// COMUNIDADE</div>
             <div class="pricing-name">Comunidade PHT Zero-Day</div>
             <div class="pricing-audience">Iniciantes do Zero, Universitários e Profissionais de TI</div>
-            <div class="pricing-desc"><strong>Sem certificado de papel — aprendizado real na prática.</strong> Acompanhamento direto no grupo + <strong>PDFs modulares</strong> ensinando como transformar a IA no seu professor sênior 24/7: ler e entender cada linha de código, cruzar respostas entre modelos, dominar redes, arquitetura e engenharia de software até <strong>forjar suas próprias ferramentas sem dependência</strong>.</div>
+            <div class="pricing-desc"><strong>Sem certificado de papel — aprendizado real na prática.</strong> Acompanhamento direto no grupo + <strong>PDFs modulares</strong> ensinando como operar uma IA sem censura no seu ambiente, sem logs na nuvem: ler e entender cada linha de código, cruzar respostas entre modelos, dominar redes, arquitetura e engenharia de software até <strong>forjar suas próprias ferramentas sem dependência</strong>.</div>
             <div class="pricing-value">R$ 49,90</div>
             <div class="pricing-promo">★ Grupo direto + PDFs modulares + condição exclusiva na Phantom</div>
             <div class="pricing-value-note">/ mês  |  ou R$ 497/ano</div>
