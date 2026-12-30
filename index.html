@@ -1200,8 +1200,10 @@ html, body { overflow: auto !important; }
   .tech-details .cmd-list li { font-size: 0.8rem !important; padding: 8px 10px !important; }
 </style>
 
+
+
 <style id="pht-brutalismo-mono">
-  /* PHT // BRUTALISMO MONOCROMATICO + CHROME ESPELHADO (@hackimghost) */
+  /* PHT // BRUTALISMO MONOCROMATICO + CHROME ESPELHADO TOTAL (@hackimghost) */
   :root {
     --bg: #000000 !important;
     --bg-panel: #070708 !important;
@@ -1224,6 +1226,25 @@ html, body { overflow: auto !important; }
     --text-main: #e5e5e5 !important;
     --panel-bg: #070708 !important;
     --terminal-bg: #070708 !important;
+
+    --pht-chrome: linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #d4d4d8 24%,
+      #f4f4f5 44%,
+      #8e939d 50%,
+      #c7cbd3 72%,
+      #f1f5f9 100%
+    );
+    --pht-chrome-hover: linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #e4e4e7 22%,
+      #ffffff 44%,
+      #9ca3af 50%,
+      #d4d4d8 74%,
+      #ffffff 100%
+    );
   }
 
   body {
@@ -1241,7 +1262,18 @@ html, body { overflow: auto !important; }
   }
   .brand-dot { background: #dc2626 !important; box-shadow: none !important; }
   .brand span { color: #9ca3af !important; }
-  .nav-links a:hover { color: #ffffff !important; }
+
+  /* Itens do cabecalho (Dia 1, Planos, Arquitetura, Arsenal, Portal B2B) */
+  .nav-links a {
+    position: relative !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 5px 10px !important;
+    border: 1px solid transparent !important;
+    border-radius: 2px !important;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 220ms ease, transform 180ms ease !important;
+  }
 
   .hero-badge {
     background: rgba(220, 38, 38, 0.08) !important;
@@ -1279,20 +1311,15 @@ html, body { overflow: auto !important; }
   .float-tag.top { border-color: rgba(220, 38, 38, 0.65) !important; color: #ffffff !important; }
   .float-tag.bottom { border-color: rgba(255, 255, 255, 0.35) !important; color: #d4d4d8 !important; }
 
-  /* Botoes Primarios: Prata Cromada Espelhada */
-  .btn-primary,
-  .pricing-section .pricing-card .btn-purchase:not(:disabled),
-  #btnSubmitOrder {
+  /* Botoes Primarios: Prata Cromada Espelhada (Estado Normal) */
+  body .btn-primary,
+  body .pricing-section .pricing-card .btn-purchase:not(:disabled),
+  body .pricing-card .btn-purchase.featured-btn:not(:disabled),
+  body .pricing-card .btn-purchase.consult-btn:not(:disabled),
+  body #btnSubmitOrder {
     isolation: isolate !important;
-    background: linear-gradient(
-      172deg,
-      #ffffff 0%,
-      #d4d4d8 24%,
-      #f4f4f5 44%,
-      #8e939d 50%,
-      #c7cbd3 72%,
-      #f1f5f9 100%
-    ) !important;
+    background: var(--pht-chrome) !important;
+    background-color: #d4d4d8 !important;
     border: 1px solid #f4f4f5 !important;
     border-radius: 2px !important;
     color: #050506 !important;
@@ -1304,23 +1331,16 @@ html, body { overflow: auto !important; }
       0 4px 18px rgba(255, 255, 255, 0.10) !important;
     transition: transform 200ms ease, box-shadow 240ms ease, border-color 240ms ease !important;
   }
-  .btn-primary::before,
-  .pricing-section .pricing-card .btn-purchase:not(:disabled)::before,
-  #btnSubmitOrder::before { display: none !important; }
-  .btn-primary:hover,
-  .pricing-section .pricing-card .btn-purchase:not(:disabled):hover,
-  #btnSubmitOrder:hover {
-    color: #000000 !important;
-    border-color: #ffffff !important;
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      inset 0 -1px 2px rgba(0, 0, 0, 0.38),
-      0 0 24px rgba(244, 244, 245, 0.42) !important;
-    transform: translateY(-1px) !important;
+  body .btn-primary::before,
+  body .pricing-section .pricing-card .btn-purchase:not(:disabled)::before,
+  body .pricing-card .btn-purchase:not(:disabled):hover::before,
+  body #btnSubmitOrder::before {
+    display: none !important;
   }
 
-  /* Botoes Secundarios: Espelho Fume / Aco Escuro */
-  .btn-emerald, .btn-sm, .btn-term-key, .prod-btn, .contact-chip, .filter-btn, .tab-btn {
+  /* Botoes Secundarios: Espelho Fume / Aco Escuro (Estado Normal) */
+  .btn-emerald, .btn-sm, .btn-term-key, .prod-btn, .contact-chip, .filter-btn, .tab-btn,
+  .aegis-method-btn {
     background: linear-gradient(
       180deg,
       #1f2026 0%,
@@ -1334,31 +1354,43 @@ html, body { overflow: auto !important; }
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.18),
       inset 0 -1px 0 rgba(0, 0, 0, 0.85) !important;
-    transition: border-color 220ms ease, box-shadow 240ms ease, color 220ms ease, transform 200ms ease !important;
+    transition: background 200ms ease, border-color 220ms ease, box-shadow 240ms ease, color 200ms ease, transform 200ms ease !important;
   }
-  .btn-emerald:hover, .btn-sm:hover, .btn-term-key:hover, .prod-btn:hover,
-  .contact-chip:hover, .filter-btn:hover, .tab-btn:hover {
-    border-color: rgba(255, 255, 255, 0.85) !important;
-    color: #ffffff !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 0 18px rgba(228, 228, 231, 0.28) !important;
-    transform: translateY(-1px) !important;
-  }
-  .filter-btn.active, .tab-btn.active {
-    background: linear-gradient(
-      172deg,
-      #ffffff 0%,
-      #d4d4d8 26%,
-      #f4f4f5 46%,
-      #9ca3af 52%,
-      #d4d4d8 78%,
-      #f4f4f5 100%
-    ) !important;
+
+  /* HOVER UNIFICADO PRATA ESPELHADA EM TODOS OS BOTOES VIVOS + CABECALHO */
+  body .btn-primary:hover,
+  body .btn-primary:focus-visible,
+  body .pricing-section .pricing-card .btn-purchase:not(:disabled):hover,
+  body .pricing-section .pricing-card .btn-purchase:not(:disabled):focus-visible,
+  body .pricing-card .btn-purchase.featured-btn:not(:disabled):hover,
+  body .pricing-card .btn-purchase.consult-btn:not(:disabled):hover,
+  body #btnSubmitOrder:hover,
+  body .btn-emerald:hover,
+  body .btn-sm:hover,
+  body .btn-term-key:hover,
+  body .prod-btn:hover,
+  body .contact-chip:hover,
+  body .filter-btn:hover,
+  body .filter-btn.active,
+  body .tab-btn:hover,
+  body .tab-btn.active,
+  body .aegis-method-btn:hover,
+  body .aegis-method-btn.active,
+  body .nav-links a:hover,
+  body .site-header button:not(:disabled):hover,
+  body #fab-terminal:hover,
+  body button:not(:disabled):not(.aegis-modal-close):not(.cli-close):hover {
+    background: var(--pht-chrome-hover) !important;
+    background-color: #e4e4e7 !important;
     border-color: #ffffff !important;
     color: #050506 !important;
     font-weight: 700 !important;
-    box-shadow: inset 0 1px 0 #ffffff, 0 0 14px rgba(228, 228, 231, 0.28) !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+      0 0 22px rgba(244, 244, 245, 0.42) !important;
+    transform: translateY(-1px) !important;
   }
 
   /* Cards, Paineis, Vitrine e Banner */
@@ -1444,12 +1476,14 @@ html, body { overflow: auto !important; }
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)) !important;
   }
 
-  /* Feixe de Luz Espelhada (Reflexo Especular Prateado no Hover de Botoes e Opcoes) */
+  /* Feixe de Luz Espelhada (Reflexo Especular Prateado no Hover de Todos os Botoes e Cabecalho) */
   .btn-primary,
   .pricing-section .pricing-card .btn-purchase:not(:disabled),
   #btnSubmitOrder,
   .btn-emerald, .btn-sm, .btn-term-key, .prod-btn, .contact-chip,
   .filter-btn, .tab-btn, .aegis-method-btn,
+  .nav-links a, .site-header button:not(:disabled),
+  button:not(:disabled):not(.aegis-modal-close):not(.cli-close),
   .quick-item, .pricing-card, .prod-card {
     position: relative !important;
     overflow: hidden !important;
@@ -1459,6 +1493,8 @@ html, body { overflow: auto !important; }
   #btnSubmitOrder::after,
   .btn-emerald::after, .btn-sm::after, .btn-term-key::after, .prod-btn::after,
   .contact-chip::after, .filter-btn::after, .tab-btn::after, .aegis-method-btn::after,
+  .nav-links a::after, .site-header button:not(:disabled)::after,
+  button:not(:disabled):not(.aegis-modal-close):not(.cli-close)::after,
   .quick-item::after, .pricing-card::after, .prod-card::after {
     content: "" !important;
     display: block !important;
@@ -1472,9 +1508,9 @@ html, body { overflow: auto !important; }
     background: linear-gradient(
       115deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(228, 228, 231, 0.14) 32%,
-      rgba(255, 255, 255, 0.85) 50%,
-      rgba(228, 228, 231, 0.14) 68%,
+      rgba(255, 255, 255, 0.22) 32%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(255, 255, 255, 0.22) 68%,
       rgba(255, 255, 255, 0) 100%
     ) !important;
     transform: skewX(-24deg) !important;
@@ -1496,6 +1532,8 @@ html, body { overflow: auto !important; }
   .btn-emerald:hover::after, .btn-sm:hover::after, .btn-term-key:hover::after,
   .prod-btn:hover::after, .contact-chip:hover::after, .filter-btn:hover::after,
   .tab-btn:hover::after, .aegis-method-btn:hover::after,
+  .nav-links a:hover::after, .site-header button:not(:disabled):hover::after,
+  button:not(:disabled):not(.aegis-modal-close):not(.cli-close):hover::after,
   .quick-item:hover::after, .pricing-card:hover::after, .prod-card:hover::after {
     left: 155% !important;
   }
@@ -1540,18 +1578,6 @@ html, body { overflow: auto !important; }
     border-color: #ffffff !important;
     box-shadow: none !important;
   }
-  .aegis-method-btn {
-    background: linear-gradient(180deg, #1b1c22 0%, #09090c 52%, #14151a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.24) !important;
-    color: #a3a3a3 !important;
-  }
-  .aegis-method-btn:hover { border-color: rgba(255, 255, 255, 0.8) !important; color: #ffffff !important; }
-  .aegis-method-btn.active {
-    background: linear-gradient(172deg, #ffffff 0%, #d4d4d8 28%, #f4f4f5 48%, #9ca3af 53%, #e4e4e7 100%) !important;
-    border-color: #ffffff !important;
-    color: #050506 !important;
-    box-shadow: inset 0 1px 0 #ffffff !important;
-  }
   .aegis-legal-notice, .aegis-invoice-box {
     background: #09090b !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
@@ -1568,10 +1594,6 @@ html, body { overflow: auto !important; }
     border: 1.5px solid #e4e4e7 !important;
     color: #f4f4f5 !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.8) !important;
-  }
-  #fab-terminal:hover {
-    border-color: #ffffff !important;
-    box-shadow: inset 0 1px 0 #ffffff, 0 0 18px rgba(228, 228, 231, 0.35) !important;
   }
   footer { border-top: 1px solid rgba(255, 255, 255, 0.14) !important; }
   .easter-hint, .easter-hint kbd {
